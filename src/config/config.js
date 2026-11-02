@@ -8,6 +8,7 @@ export const NODE_PORT                   = 15550;
 export const NODE_HOST                   = 'localhost';
 export const NODE_HOST_FORCE             = false;
 export const NODE_BIND_IP                = '0.0.0.0';
+export const NODE_BIND_IP_API            = '0.0.0.0';
 export const NODE_PORT_API               = 15555;
 export const NODE_NAT_PMP                = true;
 export const WEBSOCKET_PROTOCOL          = 'ws://';
@@ -96,6 +97,7 @@ export default {
     WEBSOCKET_PROTOCOL,
     NODE_INITIAL_LIST,
     DEBUG_LOG_FILTER,
+    NODE_BIND_IP_API,
     NODE_HOST_FORCE,
     NODE_PORT_API,
     ADS_PRUNE_AGE,

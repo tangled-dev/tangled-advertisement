@@ -12,6 +12,7 @@ class _ConfigLoader {
             'DATABASE_CONNECTION',
             'TRANSACTION_OUTPUT_MAX',
             'NODE_INITIAL_LIST',
+            'NODE_BIND_IP_API',
         ]);
     }
 

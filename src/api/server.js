@@ -101,7 +101,7 @@ class Server {
                             }, app);
 
                             return new Promise((resolve, reject) => {
-                                this.httpsServer.listen(config.NODE_PORT_API, config.NODE_BIND_IP, () => {
+                                this.httpsServer.listen(config.NODE_PORT_API, config.NODE_BIND_IP_API, () => {
                                     console.log(`[api] listening on port ${config.NODE_PORT_API}`);
                                     resolve();
                                 }).on('error', err => {

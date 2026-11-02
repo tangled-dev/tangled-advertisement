@@ -16,7 +16,7 @@ npm start         # runs lib/tangled-advertisement.js --debug=true --data-folder
 
 - You must build before you start. `npm start` runs the bundle, not `src/`.
 - There are no tests or lint scripts. `npm test` is the npm placeholder that exits with an error.
-- CLI flags, parsed with yargs in `src/index.js`: `--data-folder`, `--port`, `--port-api`, `--bind`, `--host`, `--host-force`, `--initial-peers host:port ...`, `--pid-file`, `--debug=true`, `--nat-pmp=false`.
+- CLI flags, parsed with yargs in `src/index.js`: `--data-folder`, `--port`, `--port-api`, `--bind` (P2P server address), `--bind-api` (HTTPS API address), `--host`, `--host-force`, `--initial-peers host:port ...`, `--pid-file`, `--debug=true`, `--nat-pmp=false`. Tangled's millix node launches this process with `--bind-api 127.0.0.1`.
 - A relative `--data-folder` is resolved against the **home directory**, not the cwd, so `npm start` uses `~/millix-tangled/`.
 
 ### Runtime prerequisites
@@ -41,7 +41,7 @@ Most modules are singletons (`export default new X()`) that talk to each other t
 ### Configuration (`src/config/`)
 - `config.js` holds the code defaults. Only keys in its **default export object** count as config.
 - `config-loader.js` saves every config key to the `config` table on first run. After that, **database values override both the code defaults and the CLI flags** applied in `index.js`. So changing a default in `config.js`, or passing `--port`, may have no effect on an existing data folder.
-- Three keys always come from code: `DATABASE_CONNECTION`, `TRANSACTION_OUTPUT_MAX` and `NODE_INITIAL_LIST`.
+- Four keys are never stored in the database, so they always come from code or CLI flags: `DATABASE_CONNECTION`, `TRANSACTION_OUTPUT_MAX`, `NODE_INITIAL_LIST` and `NODE_BIND_IP_API`.
 
 ### Database (`src/database/`)
 - There are four SQLite files in the data folder. `tangled.sqlite` is the main connection, and the other three are `ATTACH`ed to it under these schema names: `advertisement_advertiser`, `advertisement_consumer` and `millix`.
@@ -64,7 +64,7 @@ Most modules are singletons (`export default new X()`) that talk to each other t
   - An optional `schema-update-N.js`, whose default export has `migrate(db, data)`, overrides the default runner. `?name` placeholders in migration SQL are substituted.
 
 ### HTTP API (`src/api/`)
-- An Express app served over **HTTPS** on `NODE_PORT_API` (15555), using the node certificate.
+- An Express app served over **HTTPS** on `NODE_PORT_API` (15555), bound to `NODE_BIND_IP_API`, using the node certificate. The P2P server binds to `NODE_BIND_IP` instead.
 - Endpoints are declared in `src/config/api.json`. Each has an opaque 16-character `id`, which is also the folder name: `src/api/<id>/index.js`.
 - At startup, `server.js` upserts every entry into the `api` table, then `require`s each folder. If a folder is missing, its row is deleted.
 - Each endpoint module exports a singleton subclass of `Endpoint` (`endpoint.js`) that calls `super('<id>')` and implements `handler(app, req, res)`. It is mounted on both GET and POST at `/api/<id>`.

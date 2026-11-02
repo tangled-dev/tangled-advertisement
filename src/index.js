@@ -32,6 +32,10 @@ if (argv.bind) {
     config.NODE_BIND_IP = argv.bind;
 }
 
+if (argv.bindApi) {
+    config.NODE_BIND_IP_API = argv.bindApi;
+}
+
 if (argv.port) {
     config.NODE_PORT = argv.port;
 }
