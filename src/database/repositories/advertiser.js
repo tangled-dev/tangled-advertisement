@@ -1224,4 +1224,31 @@ export default class Advertiser {
         return this._buildConsumerAdvertisementList(advertisementList);
     }
 
+    /**
+     * the ads with what each did over its lifetime (advertisement_balance) and
+     * since a time: the requests and clicks logged and what was paid out
+     * (advertisement_ledger.withdrawal, pending rows included, as an ad's
+     * budget counts them); every ad, or the ones named
+     * @param advertisementGuidList null for every ad
+     * @param since                 unix seconds
+     */
+    listAdvertisementPerformance(advertisementGuidList, since) {
+        const named = Array.isArray(advertisementGuidList);
+        const sql   = `SELECT a.advertisement_guid, a.advertisement_name, a.advertisement_url, a.protocol_address_funding, a.status,
+                a.budget_daily_mlx, a.bid_impression_mlx, a.create_date,
+                IFNULL(b.request_count, 0) AS request_count, IFNULL(b.impression_count, 0) AS impression_count,
+                IFNULL(b.click_count, 0) AS click_count, IFNULL(b.spent_mlx_sum, 0) AS spent_mlx_sum,
+                (SELECT COUNT(*) FROM advertisement_advertiser.advertisement_request_log r WHERE r.advertisement_guid = a.advertisement_guid AND r.create_date >= ?1) AS request_count_since,
+                (SELECT COUNT(*) FROM advertisement_advertiser.advertisement_click_log c WHERE c.advertisement_guid = a.advertisement_guid AND c.create_date >= ?1) AS click_count_since,
+                (SELECT IFNULL(SUM(l.withdrawal), 0) FROM advertisement_advertiser.advertisement_ledger l WHERE l.advertisement_guid = a.advertisement_guid AND l.create_date >= ?1) AS withdrawal_since
+            FROM advertisement_advertiser.advertisement a
+            LEFT JOIN advertisement_advertiser.advertisement_balance b ON b.advertisement_guid = a.advertisement_guid
+            ${named ? `WHERE a.advertisement_guid IN (${advertisementGuidList.map((_, i) => `?${i + 2}`).join(',')})` : ''}
+            ORDER BY a.create_date DESC`;
+        return this._all(sql, [since, ...(named ? advertisementGuidList : [])]);
+    }
+
+    _all(sql, parameters) {
+        return new Promise((resolve, reject) => this.database.all(sql, parameters, (err, rows) => err ? reject(err) : resolve(rows)));
+    }
 }
