@@ -754,4 +754,27 @@ export default class Consumer {
                 });
         });
     }
+    /**
+     * the ads waiting in this node's queue, one row an ad, newest first, each
+     * with its attributes (its words) and the node that placed it. Read only:
+     * no impression is recorded and nothing is paid
+     */
+    listAdvertisementQueue() {
+        return this._all(`SELECT q.advertisement_guid, MAX(q.advertisement_url) AS advertisement_url, MAX(q.bid_impression_mlx) AS bid_impression_mlx,
+                MAX(q.tangled_guid_advertiser) AS tangled_guid_advertiser, MAX(q.ip_address_advertiser) AS ip_address_advertiser,
+                COUNT(*) AS queue_count, MAX(q.create_date) AS create_date
+            FROM advertisement_consumer.advertisement_queue q
+            GROUP BY q.advertisement_guid ORDER BY MAX(q.create_date) DESC, MAX(q.queue_id) DESC`, [])
+                   .then(queue => queue.length === 0 ? queue : this._all(`SELECT advertisement_guid, attribute_type_guid, value
+                       FROM advertisement_consumer.advertisement_attribute WHERE advertisement_guid IN (${queue.map(() => '?').join(',')})`, queue.map(row => row.advertisement_guid))
+                       .then(attributes => queue.map(row => ({
+                           ...row,
+                           attribute_list: attributes.filter(a => a.advertisement_guid === row.advertisement_guid)
+                                                     .map(({attribute_type_guid, value}) => ({attribute_type_guid, value}))
+                       }))));
+    }
+
+    _all(sql, parameters) {
+        return new Promise((resolve, reject) => this.database.all(sql, parameters, (err, rows) => err ? reject(err) : resolve(rows)));
+    }
 }
