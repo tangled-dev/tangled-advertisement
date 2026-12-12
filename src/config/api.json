@@ -179,6 +179,24 @@
       "version_released": "1.20.3",
       "permission": "{\"require_identity\": true, \"private\": false}",
       "enable": true
+    },
+    {
+      "id": "i7l7YreDSTNH8lOC",
+      "name": "list_advertisement_performance",
+      "description": "returns this node's ads as an advertiser with what each did over its lifetime and since a time: requests, clicks, paid out",
+      "method": "GET",
+      "version_released": "1.0.0",
+      "permission": "{\"require_identity\": false, \"private\": false}",
+      "enable": true
+    },
+    {
+      "id": "9tT2GH0BzcD6OfbA",
+      "name": "list_advertisement_queue",
+      "description": "returns the ads waiting in this node's consumer queue with their attributes and advertiser node, recording no impression",
+      "method": "GET",
+      "version_released": "1.0.0",
+      "permission": "{\"require_identity\": false, \"private\": false}",
+      "enable": true
     }
   ]
 }
