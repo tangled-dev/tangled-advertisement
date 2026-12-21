@@ -1,0 +1,84 @@
+BEGIN TRANSACTION;
+UPDATE schema_information SET value = "14" WHERE key = "version";
+
+-- the category list: the 33 categories before it are kept (ads point at
+-- their guids) with status 0, and 37 top level categories take their place
+UPDATE advertisement_advertiser.advertisement_category SET status = 0 WHERE advertisement_category_guid IN ('wlgaQIpo5', 'rZ3TS5d1j', 'mgNNklCb2', 'L9308amjm', 'U7sXdimXu', 'gSgf37DFT', 'lA2MnMRwk', 'j4b7ndu8h', 'OGMfSgRcx', 'XB6szJFk5', 'by82Ao3dW', '4mKt8VOzO', 'GsR6Ghxnz', 'b5F6bDx0k', '2nLHWSLR9', '4MAQtMyn0', 'an4sRQjSv', 'KQNQkOt3K', '0REKO74dR', 'JQWEIhrya', 'CSg5eUZnd', 'kBDMGx9yw', '3VDf1lOBi', 'KW00VaYCl', 'nIfqZDnml', '1NnQO0zkG', 'Wg9ETN4rx', 'Bj8yHWu2U', 'e4Dyay9eV', 'pOLNT9oKD', 'TQPs3dfZt', 'NQ2JTh96P', '884LpvLlG');
+
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Adult', 'Dpg4MAjcu', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Alcohol', 'KqKz9ZJXT', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Apps', 'kl0i2rRu7', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Art', 'LxH654NAB', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Automotive', '3qzK8IdJQ', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Books', 'uZ7xfB8tb', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Business', 'g7U0DefJ3', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Cannabis and tobacco', 'SW7uTAbm2', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Crypto', 'dvvbgPM9i', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Dating', '1rV7QpHS9', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Education', 'qbv2HAKO7', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Entertainment', 'VrUTvZg6g', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Environment', 'dbIrJe5gH', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Events', 'XyCK5ecLx', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Family and pets', 'oIIEV3mAo', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Finance', 'sJHtPrIF1', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Food and drink', '7JlgYY2qO', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Gambling', 'XxeMGpaOj', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Games', 'qcljQm7Vq', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Health', '65Q86PuCm', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Hobbies', 'nX9lSnWEl', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Jobs', 'HWv1XW6f9', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Legal', 'y43aD8wU8', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Music', 'fMF1nrNCf', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('News and media', '4zmcb9vgs', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Politics and causes', 'V3D7Jsk7K', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Real estate', 'oQnVccXFb', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Religion and spirituality', 'r21YQpuOi', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Science', 'WzNXfb6be', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Services', '3UxN8gCIu', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Shopping', 'jqiFPfEgv', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Social', '4vbmcp7yA', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Sports', 'ox1O9bP0D', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Technology', 'Zhh7imdnm', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Travel', 'RUMgjnC1P', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Weapons', 'E353nUJXw', NULL, 0, 1);
+INSERT OR IGNORE INTO advertisement_advertiser.advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Other', '2YLN7wgt7', NULL, 0, 1);
+
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Adult', 'Dpg4MAjcu');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Alcohol', 'KqKz9ZJXT');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Apps', 'kl0i2rRu7');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Art', 'LxH654NAB');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Automotive', '3qzK8IdJQ');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Books', 'uZ7xfB8tb');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Business', 'g7U0DefJ3');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Cannabis and tobacco', 'SW7uTAbm2');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Crypto', 'dvvbgPM9i');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Dating', '1rV7QpHS9');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Education', 'qbv2HAKO7');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Entertainment', 'VrUTvZg6g');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Environment', 'dbIrJe5gH');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Events', 'XyCK5ecLx');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Family and pets', 'oIIEV3mAo');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Finance', 'sJHtPrIF1');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Food and drink', '7JlgYY2qO');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Gambling', 'XxeMGpaOj');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Games', 'qcljQm7Vq');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Health', '65Q86PuCm');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Hobbies', 'nX9lSnWEl');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Jobs', 'HWv1XW6f9');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Legal', 'y43aD8wU8');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Music', 'fMF1nrNCf');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('News and media', '4zmcb9vgs');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Politics and causes', 'V3D7Jsk7K');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Real estate', 'oQnVccXFb');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Religion and spirituality', 'r21YQpuOi');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Science', 'WzNXfb6be');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Services', '3UxN8gCIu');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Shopping', 'jqiFPfEgv');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Social', '4vbmcp7yA');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Sports', 'ox1O9bP0D');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Technology', 'Zhh7imdnm');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Travel', 'RUMgjnC1P');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Weapons', 'E353nUJXw');
+INSERT OR IGNORE INTO normalization (normalization_name, normalization_id) VALUES  ('Other', '2YLN7wgt7'); /*advertisement_category_type*/
+
+COMMIT;

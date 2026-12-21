@@ -353,6 +353,46 @@ INSERT INTO advertisement_category (advertisement_category, advertisement_catego
 INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent) VALUES  ('technology - phone', 'NQ2JTh96P', 'TQPs3dfZt');
 INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent) VALUES  ('technology - service', '884LpvLlG', 'TQPs3dfZt');
 
+-- the category list from schema-update-14: the 33 above are kept with status 0
+UPDATE advertisement_category SET status = 0;
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Adult', 'Dpg4MAjcu', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Alcohol', 'KqKz9ZJXT', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Apps', 'kl0i2rRu7', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Art', 'LxH654NAB', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Automotive', '3qzK8IdJQ', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Books', 'uZ7xfB8tb', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Business', 'g7U0DefJ3', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Cannabis and tobacco', 'SW7uTAbm2', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Crypto', 'dvvbgPM9i', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Dating', '1rV7QpHS9', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Education', 'qbv2HAKO7', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Entertainment', 'VrUTvZg6g', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Environment', 'dbIrJe5gH', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Events', 'XyCK5ecLx', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Family and pets', 'oIIEV3mAo', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Finance', 'sJHtPrIF1', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Food and drink', '7JlgYY2qO', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Gambling', 'XxeMGpaOj', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Games', 'qcljQm7Vq', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Health', '65Q86PuCm', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Hobbies', 'nX9lSnWEl', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Jobs', 'HWv1XW6f9', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Legal', 'y43aD8wU8', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Music', 'fMF1nrNCf', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('News and media', '4zmcb9vgs', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Politics and causes', 'V3D7Jsk7K', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Real estate', 'oQnVccXFb', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Religion and spirituality', 'r21YQpuOi', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Science', 'WzNXfb6be', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Services', '3UxN8gCIu', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Shopping', 'jqiFPfEgv', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Social', '4vbmcp7yA', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Sports', 'ox1O9bP0D', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Technology', 'Zhh7imdnm', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Travel', 'RUMgjnC1P', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Weapons', 'E353nUJXw', NULL, 0, 1);
+INSERT INTO advertisement_category (advertisement_category, advertisement_category_guid, advertisement_category_guid_parent, require_opt_in, status) VALUES  ('Other', '2YLN7wgt7', NULL, 0, 1);
+
 
 CREATE TABLE advertisement_network
 (
