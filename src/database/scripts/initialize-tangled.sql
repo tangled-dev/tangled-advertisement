@@ -178,7 +178,44 @@ INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('relat
 INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('technology', 'TQPs3dfZt');
 INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('technology - phone', 'NQ2JTh96P');
 INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('technology - service', '884LpvLlG');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Adult', 'Dpg4MAjcu'); /*advertisement_category_type, schema-update-14*/
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Alcohol', 'KqKz9ZJXT');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Apps', 'kl0i2rRu7');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Art', 'LxH654NAB');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Automotive', '3qzK8IdJQ');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Books', 'uZ7xfB8tb');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Business', 'g7U0DefJ3');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Cannabis and tobacco', 'SW7uTAbm2');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Crypto', 'dvvbgPM9i');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Dating', '1rV7QpHS9');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Education', 'qbv2HAKO7');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Entertainment', 'VrUTvZg6g');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Environment', 'dbIrJe5gH');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Events', 'XyCK5ecLx');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Family and pets', 'oIIEV3mAo');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Finance', 'sJHtPrIF1');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Food and drink', '7JlgYY2qO');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Gambling', 'XxeMGpaOj');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Games', 'qcljQm7Vq');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Health', '65Q86PuCm');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Hobbies', 'nX9lSnWEl');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Jobs', 'HWv1XW6f9');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Legal', 'y43aD8wU8');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Music', 'fMF1nrNCf');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('News and media', '4zmcb9vgs');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Politics and causes', 'V3D7Jsk7K');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Real estate', 'oQnVccXFb');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Religion and spirituality', 'r21YQpuOi');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Science', 'WzNXfb6be');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Services', '3UxN8gCIu');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Shopping', 'jqiFPfEgv');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Social', '4vbmcp7yA');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Sports', 'ox1O9bP0D');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Technology', 'Zhh7imdnm');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Travel', 'RUMgjnC1P');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Weapons', 'E353nUJXw');
+INSERT INTO normalization (normalization_name, normalization_id) VALUES  ('Other', '2YLN7wgt7');
 
-INSERT INTO schema_information (key, value) VALUES ("version", "13");
+INSERT INTO schema_information (key, value) VALUES ("version", "14");
 
 COMMIT;
