@@ -1,7 +1,7 @@
 import config from '../config/config';
 import {
-    Advertiser, API, Consumer, Keychain, Language, Node, Normalization, Schema,
-    Wallet, Config, AdvertiserAttribute, ConsumerAttribute
+    Advertiser, API, Consumer, Language, Node, Normalization, Schema,
+    Config, AdvertiserAttribute, ConsumerAttribute
 } from './repositories/repositories';
 import mutex from '../core/mutex';
 import eventBus from '../core/event-bus';
@@ -334,28 +334,6 @@ export class Database {
         });
     }
 
-    initializeMillix() {
-        return new Promise((resolve, reject) => {
-            let dbFile = path.join(this.databaseRootFolder, config.DATABASE_CONNECTION.FILENAME_MILLIX_NODE);
-
-            if (!fs.existsSync(dbFile)) {
-                return reject('millix database was not found');
-            }
-
-            this.databaseMillix = new sqlite3.Database(dbFile, (err) => {
-                if (err) {
-                    return reject(err.message);
-                }
-
-                console.log('[database] connected to the millix-node database.', dbFile);
-                this._attachDatabase(dbFile, 'millix')
-                    .then(resolve)
-                    .catch(reject);
-            });
-
-        });
-    }
-
     initializeTangled() {
         return new Promise(resolve => {
             this.databaseRootFolder = config.DATABASE_CONNECTION.FOLDER;
@@ -422,8 +400,6 @@ export class Database {
     _initializeTables() {
         this.repositories['normalization'] = new Normalization(this.database);
         this.repositories['api']           = new API(this.database);
-        this.repositories['keychain']      = new Keychain(this.database);
-        this.repositories['wallet']        = new Wallet(this.database);
         this.repositories['config']        = new Config(this.database);
 
         this.repositories['consumer_attribute'] = new ConsumerAttribute(this.database);
@@ -552,7 +528,6 @@ export class Database {
             return this.initializeTangled()
                        .then(() => this.initializeTangledAdvertisementAdvertiser())
                        .then(() => this.initializeTangledAdvertisementConsumer())
-                       .then(() => this.initializeMillix())
                        .then(() => this._migrateTables())
                        .then(() => this._initializeTables())
                        .then(() => this._loadCaches());
